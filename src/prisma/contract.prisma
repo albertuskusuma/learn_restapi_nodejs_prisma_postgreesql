@@ -1,0 +1,12 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+model Product {
+  id          Int                                    @id(map: "product_pkey") @default(autoincrement())
+  name        String(storage: varchar, length: 50)?
+  price       Int?
+  description String(storage: varchar, length: 100)?
+  image       String?
+
+  @@map("product")
+}
